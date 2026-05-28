@@ -1,16 +1,11 @@
-# JobTracker
-
 Full-stack job tracking web application that allows users to manage job applications, reminders, notes, and planning workflows through authenticated cloud-backed accounts with persistent database storage.
 
-## LIVE APPLICATION
-
-https://job-tracker-3nkf7jzpv-kabir-athwal-s-projects.vercel.app
+LIVE APPLICATION: https://job-tracker-3nkf7jzpv-kabir-athwal-s-projects.vercel.app
 
 ---
+TECH STACK:
 
-# TECH STACK
-
-## Frontend
+Frontend:
 
 * Next.js
 * React
@@ -19,19 +14,19 @@ https://job-tracker-3nkf7jzpv-kabir-athwal-s-projects.vercel.app
 * Recharts
 * dnd-kit
 
-## Backend/Cloud
+Backend/Cloud:
 
 * Supabase
 * PostgreSQL
 * Google OAuth
 
-## Deployment
+Deployment:
 
 * Vercel
 
 ---
 
-# FEATURES
+FEATURES:
 
 * Google OAuth authentication
 * Persistent cloud database storage
@@ -51,22 +46,22 @@ https://job-tracker-3nkf7jzpv-kabir-athwal-s-projects.vercel.app
 
 ---
 
-# INSTRUCTIONS
+INSTRUCTIONS:
 
-## 1. Clone the repository
+1. Clone the repository
 
 ```bash
 git clone https://github.com/kabirathwal/Job-Tracker-app.git
 cd Job-Tracker-app
 ```
 
-## 2. Install dependencies
+2. Install dependencies
 
 ```bash
 npm install
 ```
 
-## 3. Create a `.env.local` file
+3. Create a `.env.local` file
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=
@@ -74,7 +69,7 @@ NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 ```
 
-## 4. Configure Supabase authentication and database tables
+4. Configure Supabase authentication and database tables
 
 * Enable Google OAuth in Supabase
 * Add redirect URLs
@@ -86,13 +81,13 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
   * plans
   * global_notes
 
-## 5. Run development server
+5. Run development server
 
 ```bash
 npm run dev
 ```
 
-## 6. Open the application
+6. Open the application
 
 ```text
 http://localhost:3000
@@ -100,11 +95,8 @@ http://localhost:3000
 
 ---
 
-# AI-ASSISTED DEVELOPMENT
+AI-ASSISTED DEVELOPMENT
 
 This project was developed using AI-assisted workflows with Claude Code and Cursor for implementation, debugging, UI iteration, deployment, and cloud integration workflows.
-
-All authentication, database integration, debugging, and deployment decisions were manually reviewed and validated.
-
 
 All authentication, database integration, debugging, and deployment decisions were manually reviewed and validated.

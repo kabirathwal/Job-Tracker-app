@@ -1,80 +1,110 @@
+# JobTracker
+
 Full-stack job tracking web application that allows users to manage job applications, reminders, notes, and planning workflows through authenticated cloud-backed accounts with persistent database storage.
 
-LIVE APPLICATION: https://job-tracker-3nkf7jzpv-kabir-athwal-s-projects.vercel.app
+## LIVE APPLICATION
 
-TECH STACK:
+https://job-tracker-3nkf7jzpv-kabir-athwal-s-projects.vercel.app
 
-Frontend:
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Recharts
-- dnd-kit
+---
 
-Backend/Cloud:
-- Supabase
-- PostgreSQL
-- Google OAuth
+# TECH STACK
 
-Deployment:
-- Vercel
+## Frontend
 
-FEATURES:
-- Google OAuth authentication
-- Persistent cloud database storage
-- Secure Row Level Security (RLS) policies
-- Dashboard analytics (stats cards, donut chart, activity timeline)
-- Job application tracking dashboard
-- Drag-and-drop Kanban board
-- Kanban and list application views
-- Search and sorting functionality
-- Per-application detail pages with notes
-- Reminder tracking with snooze support
-- Notes and planning pages
-- Plans with checklist sections
-- Dark mode support
-- Toast notifications
-- Responsive UI
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+* Recharts
+* dnd-kit
 
+## Backend/Cloud
 
-INSTRUCTIONS:
+* Supabase
+* PostgreSQL
+* Google OAuth
 
-1. Clone the repository
+## Deployment
 
+* Vercel
+
+---
+
+# FEATURES
+
+* Google OAuth authentication
+* Persistent cloud database storage
+* Secure Row Level Security (RLS) policies
+* Dashboard analytics (stats cards, donut chart, activity timeline)
+* Job application tracking dashboard
+* Drag-and-drop Kanban board
+* Kanban and list application views
+* Search and sorting functionality
+* Per-application detail pages with notes
+* Reminder tracking with snooze support
+* Notes and planning pages
+* Plans with checklist sections
+* Dark mode support
+* Toast notifications
+* Responsive UI
+
+---
+
+# INSTRUCTIONS
+
+## 1. Clone the repository
+
+```bash
 git clone https://github.com/kabirathwal/Job-Tracker-app.git
 cd Job-Tracker-app
+```
 
-2. Install dependencies
+## 2. Install dependencies
 
+```bash
 npm install
+```
 
-3. Create a .env.local file
+## 3. Create a `.env.local` file
 
+```env
 NEXT_PUBLIC_SUPABASE_URL=
 
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
+```
 
-4. Configure Supabase authentication and database tables
+## 4. Configure Supabase authentication and database tables
 
-Enable Google OAuth in Supabase
+* Enable Google OAuth in Supabase
+* Add redirect URLs
+* Create the required database tables in the Supabase dashboard:
 
-Add redirect URLs
+  * applications
+  * reminders
+  * notes
+  * plans
+  * global_notes
 
-Create the required database tables in the Supabase dashboard (applications, reminders, notes, plans, global_notes)
+## 5. Run development server
 
-5. Run development server
-
+```bash
 npm run dev
+```
 
-6. Open the application
+## 6. Open the application
 
+```text
 http://localhost:3000
+```
 
+---
 
-
-AI-ASSISTED DEVELOPMENT:
+# AI-ASSISTED DEVELOPMENT
 
 This project was developed using AI-assisted workflows with Claude Code and Cursor for implementation, debugging, UI iteration, deployment, and cloud integration workflows.
+
+All authentication, database integration, debugging, and deployment decisions were manually reviewed and validated.
+
 
 All authentication, database integration, debugging, and deployment decisions were manually reviewed and validated.

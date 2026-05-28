@@ -33,19 +33,6 @@ FEATURES:
 * Toast notifications
 * Responsive UI
 
-SCREENSHOTS:
-
-### Dashboard
-
----
-
-### Applications
-
----
-
-### Dark Mode
-
----
 
 INSTRUCTIONS:
 

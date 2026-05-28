@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JobTracker
 
-## Getting Started
+Full-stack job tracking web application that allows users to manage job applications, reminders, notes, and planning workflows through authenticated cloud-backed accounts with persistent database storage.
 
-First, run the development server:
+LIVE APPLICATION: https://job-tracker-3nkf7jzpv-kabir-athwal-s-projects.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+TECH STACK:
+
+Frontend:
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+
+Backend/Cloud:
+* Supabase
+* PostgreSQL
+* Google OAuth
+
+Deployment:
+* Vercel
+
+FEATURES:
+* Google OAuth authentication
+* Persistent cloud database storage
+* Secure Row Level Security (RLS) policies
+* Job application tracking dashboard
+* Kanban and list application views
+* Search and sorting functionality
+* Reminder tracking
+* Notes and planning pages
+* Dark mode support
+* Toast notifications
+* Responsive UI
+
+SCREENSHOTS:
+
+### Dashboard
+
+---
+
+### Applications
+
+---
+
+### Dark Mode
+
+---
+
+INSTRUCTIONS:
+
+1. Clone the repository
+
+```bash id="pkh84a"
+git clone https://github.com/kabirathwal/Job-Tracker-app.git
+cd Job-Tracker-app
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash id="z8fj1g"
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Create a .env.local file
 
-## Learn More
+```env id="7rj8oe"
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Configure Supabase authentication and database tables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* Enable Google OAuth in Supabase
+* Add redirect URLs
+* Run the SQL schema provided in the project setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. Run development server
 
-## Deploy on Vercel
+```bash id="4dcs8r"
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+6. Open the application
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+http://localhost:3000
+
+AI-ASSISTED DEVELOPMENT:
+
+This project was developed using AI-assisted workflows with Claude Code and Cursor for implementation, debugging, UI iteration, deployment, and cloud integration workflows.
+
+All authentication, database integration, debugging, and deployment decisions were manually reviewed and validated.

@@ -24,6 +24,12 @@ Deployment:
 
 * Vercel
 
+CI/CD:
+
+* GitHub Actions used for Continuous Integration (CI)
+* Automated linting and production build validation on push/pull request
+* Continuous Deployment (CD) handled through Vercel GitHub integration
+
 ---
 
 FEATURES:

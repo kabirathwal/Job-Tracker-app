@@ -72,6 +72,7 @@ npm run dev
 http://localhost:3000
 
 
+
 AI-ASSISTED DEVELOPMENT:
 
 This project was developed using AI-assisted workflows with Claude Code and Cursor for implementation, debugging, UI iteration, deployment, and cloud integration workflows.

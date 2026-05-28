@@ -41,25 +41,34 @@ FEATURES:
 INSTRUCTIONS:
 
 1. Clone the repository
+
 git clone https://github.com/kabirathwal/Job-Tracker-app.git
 cd Job-Tracker-app
 
 2. Install dependencies
+
 npm install
 
 3. Create a .env.local file
+
 NEXT_PUBLIC_SUPABASE_URL=
+
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 
 4. Configure Supabase authentication and database tables
+
 Enable Google OAuth in Supabase
+
 Add redirect URLs
+
 Create the required database tables in the Supabase dashboard (applications, reminders, notes, plans, global_notes)
 
 5. Run development server
+
 npm run dev
 
 6. Open the application
+
 http://localhost:3000
 
 

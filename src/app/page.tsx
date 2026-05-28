@@ -1,101 +1,141 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import { Plus, Briefcase, TrendingUp, Trophy, BarChart2, ChevronRight } from "lucide-react";
+import toast from "react-hot-toast";
+import { useApplications } from "@/hooks/useApplications";
+import { useReminders } from "@/hooks/useReminders";
+import { ApplicationForm } from "@/components/applications/ApplicationForm";
+import { StatusDonutChart } from "@/components/dashboard/StatusDonutChart";
+import { ActivityTimeline } from "@/components/dashboard/ActivityTimeline";
+import { UpcomingReminders } from "@/components/dashboard/UpcomingReminders";
+import { JobApplication } from "@/lib/types";
+import Link from "next/link";
+
+interface StatCardProps {
+  label: string;
+  value: number | string;
+  suffix?: string;
+  icon: React.ReactNode;
+  gradient: string;
+  iconBg: string;
+}
+
+function StatCard({ label, value, suffix, icon, gradient, iconBg }: StatCardProps) {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className={`rounded-2xl p-5 text-white shadow-md ${gradient}`}>
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="text-sm font-medium text-white/80 mb-1">{label}</p>
+          <p className="text-3xl font-bold">
+            {value}{suffix && <span className="text-xl font-semibold ml-0.5">{suffix}</span>}
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${iconBg}`}>
+          {icon}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function DashboardPage() {
+  const { applications, addApplication, stats, recentApplications } = useApplications();
+  const { nextReminders } = useReminders();
+  const [formOpen, setFormOpen] = useState(false);
+
+  const handleAdd = (data: Omit<JobApplication, "id" | "createdAt" | "updatedAt" | "notes">) => {
+    addApplication(data);
+    toast.success("Application added!");
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Dashboard</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Welcome back — here&apos;s your job search overview</p>
+        </div>
+        <button
+          onClick={() => setFormOpen(true)}
+          className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white text-sm font-semibold rounded-xl shadow-md shadow-indigo-200 transition-all hover:shadow-lg hover:shadow-indigo-200"
         >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          <Plus size={16} />
+          Add Application
+        </button>
+      </div>
+
+      {/* Stats grid */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <StatCard
+          label="Total Applied"
+          value={stats.total}
+          icon={<Briefcase size={18} className="text-blue-600" />}
+          gradient="bg-gradient-to-br from-blue-500 to-blue-600"
+          iconBg="bg-white/20"
+        />
+        <StatCard
+          label="Active Interviews"
+          value={stats.activeInterviews}
+          icon={<TrendingUp size={18} className="text-violet-600" />}
+          gradient="bg-gradient-to-br from-violet-500 to-violet-600"
+          iconBg="bg-white/20"
+        />
+        <StatCard
+          label="Offers"
+          value={stats.offers}
+          icon={<Trophy size={18} className="text-emerald-600" />}
+          gradient="bg-gradient-to-br from-emerald-500 to-emerald-600"
+          iconBg="bg-white/20"
+        />
+        <StatCard
+          label="Response Rate"
+          value={stats.responseRate}
+          suffix="%"
+          icon={<BarChart2 size={18} className="text-amber-600" />}
+          gradient="bg-gradient-to-br from-amber-500 to-orange-500"
+          iconBg="bg-white/20"
+        />
+      </div>
+
+      {/* Main content */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        {/* Donut chart */}
+        <div className="lg:col-span-2 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-semibold text-slate-900 dark:text-slate-100">Status Breakdown</h2>
+            <Link href="/applications" className="text-xs text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5 font-medium">
+              View all <ChevronRight size={13} />
+            </Link>
+          </div>
+          <StatusDonutChart applications={applications} />
+        </div>
+
+        {/* Reminders */}
+        <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-semibold text-slate-900 dark:text-slate-100">Reminders</h2>
+            <Link href="/reminders" className="text-xs text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5 font-medium">
+              View all <ChevronRight size={13} />
+            </Link>
+          </div>
+          <UpcomingReminders reminders={nextReminders} />
+        </div>
+      </div>
+
+      {/* Recent activity */}
+      <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-sm">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="font-semibold text-slate-900 dark:text-slate-100">Recent Applications</h2>
+          <Link href="/applications" className="text-xs text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5 font-medium">
+            View all <ChevronRight size={13} />
+          </Link>
+        </div>
+        <ActivityTimeline applications={recentApplications} />
+      </div>
+
+      <ApplicationForm open={formOpen} onClose={() => setFormOpen(false)} onSubmit={handleAdd} />
     </div>
   );
 }

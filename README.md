@@ -2,7 +2,7 @@
 
 Full-stack job tracking web application that allows users to manage job applications, reminders, notes, and planning workflows through authenticated cloud-backed accounts with persistent database storage.
 
-LIVE APPLICATION: https://job-tracker-3nkf7jzpv-kabir-athwal-s-projects.vercel.app
+LIVE APPLICATION: https://job-tracker-app-azure-delta.vercel.app/login
 
 ---
 ## Tech Stack
@@ -29,7 +29,9 @@ Deployment:
 CI/CD:
 
 * GitHub Actions used for Continuous Integration (CI)
+* Dependency audit (`npm audit --audit-level=high`) on every push and pull request; the build fails on any high or critical vulnerability
 * Automated linting and production build validation on push/pull request
+* Dependabot opens weekly update pull requests for npm packages and GitHub Actions
 * Continuous Deployment (CD) handled through Vercel GitHub integration
 
 ---

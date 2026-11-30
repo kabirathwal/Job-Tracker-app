@@ -1,9 +1,11 @@
+# Job Tracker
+
 Full-stack job tracking web application that allows users to manage job applications, reminders, notes, and planning workflows through authenticated cloud-backed accounts with persistent database storage.
 
 LIVE APPLICATION: https://job-tracker-3nkf7jzpv-kabir-athwal-s-projects.vercel.app
 
 ---
-TECH STACK:
+## Tech Stack
 
 Frontend:
 
@@ -32,11 +34,11 @@ CI/CD:
 
 ---
 
-FEATURES:
+## Features
 
 * Google OAuth authentication
 * Persistent cloud database storage
-* Secure Row Level Security (RLS) policies
+* Row Level Security (RLS) on every table: users can only access their own data ([policies.sql](policies.sql))
 * Dashboard analytics (stats cards, donut chart, activity timeline)
 * Job application tracking dashboard
 * Drag-and-drop Kanban board
@@ -52,7 +54,7 @@ FEATURES:
 
 ---
 
-INSTRUCTIONS:
+## Instructions
 
 1. Clone the repository
 
@@ -87,6 +89,8 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=
   * plans
   * global_notes
 
+* Run `policies.sql` in the Supabase SQL Editor to enable Row Level Security on every table
+
 5. Run development server
 
 ```bash
@@ -101,7 +105,7 @@ http://localhost:3000
 
 ---
 
-AI-ASSISTED DEVELOPMENT
+## AI-Assisted Development
 
 This project was developed using AI-assisted workflows with Claude Code and Cursor for implementation, debugging, UI iteration, deployment, and cloud integration workflows.
 

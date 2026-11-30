@@ -18,7 +18,9 @@ const schema = z.object({
   status: z.enum(["Applied/Waiting", "Phone Screen", "Interview", "Offer", "Rejected", "Ghosted"]),
   salaryMin: z.string().optional(),
   salaryMax: z.string().optional(),
-  jobUrl: z.string().url("Must be a valid URL").or(z.literal("")).optional(),
+  jobUrl: z.string().url("Must be a valid URL")
+    .refine((u) => /^https?:\/\//i.test(u), "URL must start with http:// or https://")
+    .or(z.literal("")).optional(),
   contactName: z.string().optional(),
   contactEmail: z.string().email("Must be a valid email").or(z.literal("")).optional(),
 });

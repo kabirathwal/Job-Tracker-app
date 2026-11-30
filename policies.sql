@@ -36,3 +36,9 @@ create policy reminders_select on public.reminders for select using (auth.uid() 
 create policy reminders_insert on public.reminders for insert with check (auth.uid() = user_id);
 create policy reminders_update on public.reminders for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy reminders_delete on public.reminders for delete using (auth.uid() = user_id);
+
+-- Constraints
+-- Job URLs must be http(s); blocks javascript: and other unsafe schemes at the database level.
+alter table public.applications
+  add constraint job_url_http_only
+  check (job_url is null or job_url = '' or job_url ~* '^https?://');

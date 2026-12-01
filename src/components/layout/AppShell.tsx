@@ -5,11 +5,11 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { ReminderBannerWrapper } from "@/components/reminders/ReminderBannerWrapper";
 
-// The login page renders on its own; every other page gets the app navigation.
+// Public pages (login, privacy) render on their own; every other page gets the app navigation.
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
-  if (pathname === "/login") return <>{children}</>;
+  if (pathname === "/login" || pathname === "/privacy") return <>{children}</>;
 
   return (
     <>

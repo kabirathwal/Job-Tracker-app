@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Briefcase } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 
@@ -41,6 +42,11 @@ export default function LoginPage() {
 
         <p className="text-xs text-slate-400 dark:text-slate-500 text-center mt-6">
           Your data is private and secured to your account
+        </p>
+        <p className="text-xs text-center mt-2">
+          <Link href="/privacy" className="text-slate-400 dark:text-slate-500 hover:underline">
+            Privacy Policy
+          </Link>
         </p>
       </div>
     </div>

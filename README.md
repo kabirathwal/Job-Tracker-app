@@ -4,6 +4,14 @@ Full-stack job tracking web application that allows users to manage job applicat
 
 LIVE APPLICATION: https://job-tracker-app-azure-delta.vercel.app/login
 
+## Screenshots
+
+![Dashboard with stats, status breakdown, and upcoming reminders](docs/screenshots/dashboard.png)
+
+![Applications Kanban board](docs/screenshots/kanban.png)
+
+![Reminders page](docs/screenshots/reminders.png)
+
 ---
 ## Tech Stack
 

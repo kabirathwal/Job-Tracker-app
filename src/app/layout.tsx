@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Sidebar } from "@/components/layout/Sidebar";
-import { MobileNav } from "@/components/layout/MobileNav";
-import { ReminderBannerWrapper } from "@/components/reminders/ReminderBannerWrapper";
+import { AppShell } from "@/components/layout/AppShell";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { Toaster } from "react-hot-toast";
@@ -25,12 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <AuthProvider>
         <ThemeProvider>
-          <Sidebar />
-          <main className="md:ml-60 min-h-screen pb-20 md:pb-0">
-            <ReminderBannerWrapper />
-            <div className="p-4 md:p-8">{children}</div>
-          </main>
-          <MobileNav />
+          <AppShell>{children}</AppShell>
           <Toaster
             position="top-right"
             toastOptions={{

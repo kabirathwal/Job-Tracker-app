@@ -70,6 +70,8 @@ CI/CD:
 
 ## Instructions
 
+Requires Node.js 20.9 or newer, a Supabase project, and a Google Cloud OAuth client.
+
 1. Clone the repository
 
 ```bash
@@ -85,33 +87,36 @@ npm install
 
 3. Create a `.env.local` file
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=
-
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
+```bash
+cp .env.example .env.local
 ```
 
-4. Configure Supabase authentication and database tables
+Fill in both values from Supabase → Project Settings → API:
 
-* Enable Google OAuth in Supabase
-* Add redirect URLs
-* Create the required database tables in the Supabase dashboard:
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
 
-  * applications
-  * reminders
-  * notes
-  * plans
-  * global_notes
+Use the project URL only (no `/rest/v1/` on the end) and the anon/public key, never the service_role key.
 
-* Run `policies.sql` in the Supabase SQL Editor to enable Row Level Security on every table
+4. Set up the database
 
-5. Run development server
+In the Supabase SQL Editor, run [`schema.sql`](schema.sql) to create the tables, then run [`policies.sql`](policies.sql) to enable Row Level Security and constraints.
+
+5. Set up Google sign-in
+
+* In Google Cloud Console, create an OAuth client ID (Web application) with this authorized redirect URI: `https://your-project-ref.supabase.co/auth/v1/callback`
+* In Supabase → Authentication → Sign In / Providers → Google, enable Google and paste the client ID and secret
+* In Supabase → Authentication → URL Configuration, set the Site URL to `http://localhost:3000` and add `http://localhost:3000/auth/callback` to Redirect URLs
+
+6. Run the development server
 
 ```bash
 npm run dev
 ```
 
-6. Open the application
+7. Open the application
 
 ```text
 http://localhost:3000

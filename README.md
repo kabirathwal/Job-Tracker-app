@@ -31,7 +31,7 @@ CI/CD:
 * GitHub Actions used for Continuous Integration (CI)
 * Dependency audit (`npm audit --audit-level=high`) on every push and pull request; the build fails on any high or critical vulnerability
 * Automated linting and production build validation on push/pull request
-* Dependabot opens weekly update pull requests for npm packages and GitHub Actions
+* Dependabot security updates automatically open pull requests for vulnerable dependencies
 * Continuous Deployment (CD) handled through Vercel GitHub integration
 
 ---
@@ -61,7 +61,7 @@ CI/CD:
 * **Server-side auth checks:** a Next.js proxy verifies the session with Supabase on every request and redirects signed-out users to login
 * **Input validation:** forms are validated with zod; job URLs must be http(s), enforced in the form and by a database check constraint (blocks `javascript:` links)
 * **Security headers:** X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy on every response
-* **Dependency scanning:** `npm audit` runs in CI and fails the build on high or critical vulnerabilities; Dependabot opens weekly update PRs
+* **Dependency scanning:** `npm audit` runs in CI and fails the build on high or critical vulnerabilities; Dependabot security updates open PRs for vulnerable dependencies
 * **Secret protection:** no secrets in the repo (`.env.local` is git-ignored); GitHub secret scanning with push protection is enabled
 * **Protected main branch:** changes go through pull requests that must pass CI
 * **Protected deployments:** only the production domain is public; preview and older deployments require Vercel authentication

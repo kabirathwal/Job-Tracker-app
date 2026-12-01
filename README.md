@@ -55,6 +55,18 @@ CI/CD:
 * Responsive UI
 
 ---
+## Security
+
+* **Row Level Security** on every table: each user can only read and change their own rows ([policies.sql](policies.sql))
+* **Server-side auth checks:** a Next.js proxy verifies the session with Supabase on every request and redirects signed-out users to login
+* **Input validation:** forms are validated with zod; job URLs must be http(s), enforced in the form and by a database check constraint (blocks `javascript:` links)
+* **Security headers:** X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy on every response
+* **Dependency scanning:** `npm audit` runs in CI and fails the build on high or critical vulnerabilities; Dependabot opens weekly update PRs
+* **Secret protection:** no secrets in the repo (`.env.local` is git-ignored); GitHub secret scanning with push protection is enabled
+* **Protected main branch:** changes go through pull requests that must pass CI
+* **Protected deployments:** only the production domain is public; preview and older deployments require Vercel authentication
+
+---
 
 ## Instructions
 

@@ -1,6 +1,6 @@
 # Job Tracker
 
-Full-stack job tracking web application that allows users to manage job applications, reminders, notes, and planning workflows through authenticated cloud-backed accounts with persistent database storage.
+Full-stack job tracking web app: track applications, reminders, notes and plans, with each user's data stored in Supabase behind Google sign-in.
 
 **Live app:** https://job-tracker-app-azure-delta.vercel.app/login
 

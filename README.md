@@ -2,7 +2,7 @@
 
 Full-stack job tracking web application that allows users to manage job applications, reminders, notes, and planning workflows through authenticated cloud-backed accounts with persistent database storage.
 
-LIVE APPLICATION: https://job-tracker-app-azure-delta.vercel.app/login
+**Live app:** https://job-tracker-app-azure-delta.vercel.app/login
 
 ## Screenshots
 
@@ -41,26 +41,21 @@ CI/CD:
 * Automated linting and production build validation on push/pull request
 * Dependabot security updates automatically open pull requests for vulnerable dependencies
 * Continuous Deployment (CD) handled through Vercel GitHub integration
+* No automated tests yet; CI checks dependencies, lint and a production build on every push and pull request
 
 ---
 
 ## Features
 
-* Google OAuth authentication
-* Persistent cloud database storage
+* Google OAuth sign-in, with each user's data in a cloud PostgreSQL database
 * Row Level Security (RLS) on every table: users can only access their own data ([policies.sql](policies.sql))
-* Dashboard analytics (stats cards, donut chart, activity timeline)
-* Job application tracking dashboard
-* Drag-and-drop Kanban board
-* Kanban and list application views
-* Search and sorting functionality
+* Dashboard with stats cards, a status donut chart and an activity timeline
+* Applications on a drag-and-drop Kanban board or in a list view, with search and sorting
 * Per-application detail pages with notes
-* Reminder tracking with snooze support
-* Notes and planning pages
-* Plans with checklist sections
-* Dark mode support
-* Toast notifications
-* Responsive UI
+* Reminders with snooze support
+* Notes page, and plans with checklist sections
+* Privacy policy page
+* Dark mode, toast notifications and a responsive layout
 
 ---
 ## Security

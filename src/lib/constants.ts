@@ -1,14 +1,5 @@
 import { ApplicationStatus } from "./types";
 
-export const STORAGE_KEYS = {
-  APPLICATIONS: "jst_applications",
-  NOTES: "jst_notes",
-  REMINDERS: "jst_reminders",
-  PLANS: "jst_plans",
-  GLOBAL_NOTE: "jst_global_note",
-  PREFERENCES: "jst_prefs",
-} as const;
-
 export const STATUS_ORDER: ApplicationStatus[] = [
   "Applied/Waiting",
   "Phone Screen",

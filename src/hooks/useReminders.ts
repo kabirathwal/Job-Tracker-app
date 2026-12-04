@@ -6,10 +6,10 @@ import { addDays, format } from "date-fns";
 import { supabase } from "@/lib/supabase/client";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Reminder, ReminderStatus } from "@/lib/types";
+import { ReminderRow } from "@/lib/db-rows";
 import { isSameDay, isOverdue } from "@/lib/utils";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function mapRow(row: any): Reminder {
+function mapRow(row: ReminderRow): Reminder {
   return {
     id: row.id,
     applicationId: row.application_id ?? undefined,

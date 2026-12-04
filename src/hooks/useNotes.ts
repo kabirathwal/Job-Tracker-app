@@ -5,9 +5,9 @@ import toast from "react-hot-toast";
 import { supabase } from "@/lib/supabase/client";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Note } from "@/lib/types";
+import { NoteRow } from "@/lib/db-rows";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function mapRow(row: any): Note {
+function mapRow(row: NoteRow): Note {
   return {
     id: row.id,
     title: row.title,

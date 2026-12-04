@@ -1,10 +1,22 @@
 "use client";
 
+import { use } from "react";
 import Link from "next/link";
 import { Briefcase } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 
-export default function LoginPage() {
+const ERROR_MESSAGES: Record<string, string> = {
+  auth_failed: "Sign-in didn't complete. Please try again.",
+};
+
+export default function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string | string[] }>;
+}) {
+  const { error } = use(searchParams);
+  const errorMessage = typeof error === "string" ? ERROR_MESSAGES[error] : undefined;
+
   const handleGoogleSignIn = async () => {
     await supabase.auth.signInWithOAuth({
       provider: "google",
@@ -26,6 +38,12 @@ export default function LoginPage() {
             Sign in to manage your job search
           </p>
         </div>
+
+        {errorMessage && (
+          <p role="alert" className="mb-4 rounded-lg bg-red-50 dark:bg-red-900/30 px-3 py-2 text-sm text-red-700 dark:text-red-300 text-center">
+            {errorMessage}
+          </p>
+        )}
 
         <button
           onClick={handleGoogleSignIn}

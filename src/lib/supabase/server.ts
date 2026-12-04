@@ -17,7 +17,7 @@ export async function createSupabaseServerClient() {
               cookieStore.set(name, value, options)
             );
           } catch {
-            // Called from a Server Component — cookies can't be set here; middleware handles it
+            // Called from a Server Component, where cookies can't be set; the proxy (src/proxy.ts) refreshes the session
           }
         },
       },

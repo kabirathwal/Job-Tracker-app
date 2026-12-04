@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Plus, Bell } from "lucide-react";
 import toast from "react-hot-toast";
 import { useReminders } from "@/hooks/useReminders";
+import { useNotificationPermission, requestNotificationPermission } from "@/hooks/useReminderNotifications";
 import { ReminderForm } from "@/components/reminders/ReminderForm";
 import { ReminderItem } from "@/components/reminders/ReminderItem";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -39,6 +40,7 @@ function Section({ title, reminders, onDismiss, onSnooze, onDelete, color }: {
 export default function RemindersPage() {
   const { overdueReminders, todayReminders, upcomingReminders, activeReminders, addReminder, dismissReminder, snoozeReminder, deleteReminder } = useReminders();
   const [formOpen, setFormOpen] = useState(false);
+  const permission = useNotificationPermission();
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -82,7 +84,16 @@ export default function RemindersPage() {
       <div className="mt-4 p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
         <p className="text-xs text-slate-400 dark:text-slate-500">
           <span className="font-medium text-slate-500 dark:text-slate-400">Note:</span> Reminders appear here whenever the app is open. Keep a tab open for browser notifications.
+          {permission === "denied" && " Notifications are blocked for this site in your browser settings."}
         </p>
+        {permission === "default" && (
+          <button
+            onClick={requestNotificationPermission}
+            className="mt-2 flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
+          >
+            <Bell size={12} /> Turn on browser notifications
+          </button>
+        )}
       </div>
 
       <ReminderForm

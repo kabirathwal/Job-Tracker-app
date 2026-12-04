@@ -1,5 +1,7 @@
 # Job Tracker
 
+[![CI](https://github.com/kabirathwal/Job-Tracker-app/actions/workflows/ci.yml/badge.svg)](https://github.com/kabirathwal/Job-Tracker-app/actions/workflows/ci.yml)
+
 Full-stack job tracking web app: track applications, reminders, notes and plans, with each user's data stored in Supabase behind Google sign-in.
 
 **Live app:** https://job-tracker-app-azure-delta.vercel.app/login

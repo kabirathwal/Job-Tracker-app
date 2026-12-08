@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod";
 import { STATUS_ORDER } from "./constants";
 import { ApplicationStatus, JobApplication } from "./types";
 

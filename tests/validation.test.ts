@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { applicationSchema, toApplicationInput } from "@/lib/validation";
+import { z } from "@/lib/zod";
 
 const valid = {
   company: "Acme",
@@ -72,5 +73,11 @@ describe("toApplicationInput", () => {
       contactName: undefined,
       contactEmail: undefined,
     });
+  });
+});
+
+describe("Zod setup", () => {
+  it("runs in jitless mode so it never probes for eval, which the CSP blocks", () => {
+    expect(z.config().jitless).toBe(true);
   });
 });

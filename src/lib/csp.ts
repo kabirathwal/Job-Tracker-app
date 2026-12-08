@@ -21,7 +21,6 @@ export function buildCsp(nonce: string, supabaseUrl: string, isDev: boolean): st
     "form-action 'self'",
     "frame-ancestors 'none'",
   ];
-  if (!isDev) directives.push("upgrade-insecure-requests");
   return directives.join("; ");
 }
 

@@ -27,8 +27,9 @@ export default function PlanDetailPage() {
   const plan = getById(id);
   const [editingTitle, setEditingTitle] = useState(false);
   const [editingDesc, setEditingDesc] = useState(false);
-  const [titleVal, setTitleVal] = useState(plan?.title ?? "");
-  const [descVal, setDescVal] = useState(plan?.description ?? "");
+  // Filled from the plan when editing starts: the plan hasn't loaded yet on the first render.
+  const [titleVal, setTitleVal] = useState("");
+  const [descVal, setDescVal] = useState("");
   const [newSectionTitle, setNewSectionTitle] = useState("");
   const [addingSection, setAddingSection] = useState(false);
 
@@ -84,7 +85,7 @@ export default function PlanDetailPage() {
           />
         ) : (
           <h1
-            onDoubleClick={() => setEditingTitle(true)}
+            onDoubleClick={() => { setTitleVal(plan.title); setEditingTitle(true); }}
             className="text-2xl font-bold text-gray-900 dark:text-slate-100 mb-2 cursor-text"
             title="Double-click to edit"
           >
@@ -103,7 +104,7 @@ export default function PlanDetailPage() {
           />
         ) : (
           <p
-            onDoubleClick={() => setEditingDesc(true)}
+            onDoubleClick={() => { setDescVal(plan.description ?? ""); setEditingDesc(true); }}
             className="text-sm text-gray-500 dark:text-slate-400 cursor-text mb-4"
             title="Double-click to edit"
           >

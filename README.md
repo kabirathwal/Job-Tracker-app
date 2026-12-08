@@ -4,7 +4,7 @@
 
 Full-stack job tracking web app: track applications, reminders, notes and plans, with each user's data stored in Supabase behind Google sign-in.
 
-**Live app:** https://job-tracker-app-azure-delta.vercel.app/login
+**Live app:** https://job-tracker-app-azure-delta.vercel.app/login (sign in with any Google account; your data is visible only to you)
 
 ## Screenshots
 
@@ -15,6 +15,16 @@ Full-stack job tracking web app: track applications, reminders, notes and plans,
 ![Reminders page](docs/screenshots/reminders.png)
 
 ---
+
+## How it works
+
+* **Browser:** a Next.js (App Router) app with React client components. Pages read and write data directly with the Supabase JavaScript client, using only the public anon key.
+* **Sign-in:** Google OAuth through Supabase Auth. The session is kept in cookies, and a Next.js proxy ([src/proxy.ts](src/proxy.ts)) checks it on every request, redirects signed-out users to the login page and sets the Content-Security-Policy.
+* **Database:** Supabase PostgreSQL. Row Level Security limits every row to its owner, so access control is enforced by the database, not the browser. Constraints in [schema.sql](schema.sql) back up the form validation.
+* **Deployment:** Vercel builds and deploys `main` automatically; GitHub Actions runs the audit, lint, tests and build on every push and pull request.
+
+---
+
 ## Tech Stack
 
 Frontend:
@@ -23,8 +33,9 @@ Frontend:
 * React
 * TypeScript
 * Tailwind CSS
-* Recharts
-* dnd-kit
+* Recharts (charts)
+* dnd-kit (drag and drop)
+* Zod and React Hook Form (form validation)
 
 Backend/Cloud:
 
@@ -32,19 +43,20 @@ Backend/Cloud:
 * PostgreSQL
 * Google OAuth
 
+Testing:
+
+* Vitest, PGlite (PostgreSQL in WebAssembly) and jsdom; see [Tests](#tests)
+
 Deployment:
 
 * Vercel
 
 CI/CD:
 
-* GitHub Actions used for Continuous Integration (CI)
-* Dependency audit (`npm audit --audit-level=high`) on every push and pull request; the build fails on any high or critical vulnerability
-* Automated linting and production build validation on push/pull request
+* GitHub Actions runs on every push and pull request: dependency audit (`npm audit --audit-level=high`, fails on any high or critical vulnerability), lint, tests and a production build
+* Continuous Deployment (CD) handled through Vercel GitHub integration
 * Dependabot security updates automatically open pull requests for vulnerable dependencies
 * GitHub Actions are pinned to commit SHAs, with weekly Dependabot updates
-* Continuous Deployment (CD) handled through Vercel GitHub integration
-* Automated tests (Vitest) run in CI on every push and pull request; see [Tests](#tests)
 
 ---
 
@@ -52,15 +64,17 @@ CI/CD:
 
 * Google OAuth sign-in, with each user's data in a cloud PostgreSQL database
 * Row Level Security (RLS) on every table: users can only access their own data ([policies.sql](policies.sql))
-* Dashboard with stats cards, a status donut chart and an activity timeline
-* Applications on a drag-and-drop Kanban board or in a list view, with search and sorting
-* Per-application detail pages with notes
-* Reminders with snooze support
-* Notes page, and plans with checklist sections
+* Dashboard with stats cards (total applied, active interviews, offers, response rate), a status donut chart, upcoming reminders and recent applications
+* Applications on a drag-and-drop Kanban board or in a list view, with search, status filters and sorting
+* Per-application detail pages with one-click status changes, auto-saving notes and linked reminders
+* Reminders grouped into overdue, today and upcoming, with snooze and dismiss, a banner for due and overdue reminders, and browser notifications for reminders due today while the app is open
+* Notes page with saved notes and an auto-saving scratch pad
+* Plans with checklist sections and a completion percentage
 * Privacy policy page
-* Dark mode, toast notifications and a responsive layout
+* Dark mode, toast notifications and a responsive layout with a mobile navigation bar
 
 ---
+
 ## Security
 
 * **Row Level Security** on every table: each user can only read and change their own rows ([policies.sql](policies.sql))
@@ -70,7 +84,7 @@ CI/CD:
 * **Content-Security-Policy:** a per-request nonce on every script (set in the proxy), so injected scripts don't run; the browser can only connect to the app and its Supabase project, and the app can't be framed
 * **Security headers:** X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy on every response
 * **Dependency scanning:** `npm audit` runs in CI and fails the build on high or critical vulnerabilities; Dependabot security updates open PRs for vulnerable dependencies
-* **Secret protection:** no secrets in the repo (`.env.local` is git-ignored); GitHub secret scanning with push protection is enabled
+* **Secret protection:** no secrets in the repo (`.env` and `.env.local` are git-ignored); GitHub secret scanning with push protection is enabled
 * **Protected main branch:** changes go through pull requests that must pass CI
 * **Protected deployments:** only the production domain is public; preview and older deployments require Vercel authentication
 
@@ -147,6 +161,24 @@ npm test
 * **Detail-page edits** ([tests/detailPages.test.tsx](tests/detailPages.test.tsx)): renders the application and plan pages in jsdom with in-memory data and checks that edits start from the current values and don't undo earlier changes.
 
 Other pages and Google sign-in aren't covered by automated tests; they're checked by hand.
+
+---
+
+## Project structure
+
+```text
+src/app/                 pages (dashboard, applications, notes, reminders, plans, login, privacy) and the OAuth callback route
+src/components/          UI components, grouped by page
+src/hooks/               data hooks that read and write Supabase (applications, notes, reminders, plans, notifications)
+src/lib/                 shared code: validation, CSP, types, Supabase clients, utilities
+src/proxy.ts             session check, redirects and Content-Security-Policy on every request
+schema.sql               tables, constraints and indexes
+policies.sql             Row Level Security policies
+migrations/              upgrade for databases created before Dec 2026
+tests/                   Vitest tests (RLS, validation, notifications, checklist saves, detail pages)
+docs/screenshots/        README screenshots
+.github/                 CI workflow and Dependabot config
+```
 
 ---
 

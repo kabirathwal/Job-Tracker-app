@@ -1,7 +1,6 @@
 "use client";
 
 import { useDroppable } from "@dnd-kit/core";
-import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { ApplicationStatus, JobApplication } from "@/lib/types";
 import { STATUS_COLUMN_COLORS, STATUS_COLORS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -33,16 +32,11 @@ export function KanbanColumn({ status, applications }: KanbanColumnProps) {
           </span>
         </div>
       </div>
-      <SortableContext
-        items={applications.map((a) => a.id)}
-        strategy={verticalListSortingStrategy}
-      >
-        <div className="flex flex-col gap-2 p-2 min-h-[120px]">
-          {applications.map((app) => (
-            <KanbanCard key={app.id} application={app} />
-          ))}
-        </div>
-      </SortableContext>
+      <div className="flex flex-col gap-2 p-2 min-h-[120px] flex-1">
+        {applications.map((app) => (
+          <KanbanCard key={app.id} application={app} />
+        ))}
+      </div>
     </div>
   );
 }

@@ -42,6 +42,7 @@ CI/CD:
 * Dependency audit (`npm audit --audit-level=high`) on every push and pull request; the build fails on any high or critical vulnerability
 * Automated linting and production build validation on push/pull request
 * Dependabot security updates automatically open pull requests for vulnerable dependencies
+* GitHub Actions are pinned to commit SHAs, with weekly Dependabot updates
 * Continuous Deployment (CD) handled through Vercel GitHub integration
 * Automated tests (Vitest) run in CI on every push and pull request; see [Tests](#tests)
 
@@ -77,7 +78,7 @@ CI/CD:
 
 ## Instructions
 
-Requires Node.js 20.9 or newer, a Supabase project, and a Google Cloud OAuth client.
+Requires Node.js 22.12 or newer (the version CI uses; the test tools need it), a Supabase project, and a Google Cloud OAuth client.
 
 1. Clone the repository
 
@@ -142,8 +143,10 @@ npm test
 * **Row Level Security** ([tests/rls.test.ts](tests/rls.test.ts)): runs `schema.sql`, `policies.sql` and the migration in [PGlite](https://pglite.dev) (PostgreSQL in WebAssembly) with a small stand-in for Supabase's auth schema and roles, then checks as two signed-in users and a signed-out one that nobody can read, change, delete or create another user's rows in any table. Also covers the reminder-to-application link, account deletion and the check constraints. No Supabase project or network is needed.
 * **Form validation** ([tests/validation.test.ts](tests/validation.test.ts)): the application form's zod schema, including unsafe job URLs (`javascript:`, `data:`) and salary rules.
 * **Reminder notifications** ([tests/notifications.test.ts](tests/notifications.test.ts)): which reminders notify, including snoozed ones.
+* **Checklist saves** ([tests/latestWriteQueue.test.ts](tests/latestWriteQueue.test.ts)): a plan's checklist is saved one write at a time, newest last, so quick changes can't be overwritten by an older save.
+* **Detail-page edits** ([tests/detailPages.test.tsx](tests/detailPages.test.tsx)): renders the application and plan pages in jsdom with in-memory data and checks that edits start from the current values and don't undo earlier changes.
 
-The tests don't cover the Next.js pages or Google sign-in; those are checked by hand.
+Other pages and Google sign-in aren't covered by automated tests; they're checked by hand.
 
 ---
 

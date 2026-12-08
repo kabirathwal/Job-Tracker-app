@@ -236,16 +236,19 @@ export default function ApplicationDetailPage() {
         )}
       </div>
 
-      <ApplicationForm
-        open={editOpen}
-        onClose={() => setEditOpen(false)}
-        onSubmit={(data) => {
-          updateApplication({ ...app, ...data });
-          toast.success("Application updated!");
-          setEditOpen(false);
-        }}
-        initialData={app}
-      />
+      {/* Mounted only while open, so the form starts from the current values every time. */}
+      {editOpen && (
+        <ApplicationForm
+          open={editOpen}
+          onClose={() => setEditOpen(false)}
+          onSubmit={(data) => {
+            updateApplication({ ...app, ...data });
+            toast.success("Application updated!");
+            setEditOpen(false);
+          }}
+          initialData={app}
+        />
+      )}
 
       <ReminderForm
         open={reminderFormOpen}

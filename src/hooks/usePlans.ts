@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import toast from "react-hot-toast";
 import { supabase } from "@/lib/supabase/client";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Plan, PlanSection, ChecklistItem } from "@/lib/types";
 import { PlanRow } from "@/lib/db-rows";
 import { generateId } from "@/lib/utils";
+import { createLatestWriteQueue } from "@/lib/latestWriteQueue";
 
 function mapRow(row: PlanRow): Plan {
   return {
@@ -32,6 +33,14 @@ export function usePlans() {
   const { user, loading } = useAuth();
   const userId = user?.id ?? null;
   const [plans, setPlans] = useState<Plan[]>([]);
+  // Newest sections per plan, so back-to-back changes build on each other.
+  const latestSections = useRef(new Map<string, PlanSection[]>());
+  // One save per plan at a time, always the newest sections (see latestWriteQueue).
+  const [sectionSaves] = useState(() =>
+    createLatestWriteQueue<PlanSection[]>(async (planId, sections) => {
+      if (!(await persistSections(planId, sections))) toast.error("Failed to save changes");
+    })
+  );
 
   useEffect(() => {
     if (loading) return;
@@ -74,14 +83,24 @@ export function usePlans() {
       if (!user) return;
       const prev = plans.find((p) => p.id === updated.id);
       const now = new Date().toISOString();
-      setPlans((list) => list.map((p) => (p.id === updated.id ? { ...updated, updatedAt: now } : p)));
+      // Title and description only: checklist sections are saved through sectionSaves,
+      // so this write can't overwrite a newer checklist.
+      setPlans((list) =>
+        list.map((p) =>
+          p.id === updated.id ? { ...p, title: updated.title, description: updated.description, updatedAt: now } : p
+        )
+      );
 
       const { error } = await supabase
         .from("plans")
-        .update({ title: updated.title, description: updated.description ?? null, sections: updated.sections, updated_at: now })
+        .update({ title: updated.title, description: updated.description ?? null, updated_at: now })
         .eq("id", updated.id);
       if (error) {
-        if (prev) setPlans((list) => list.map((p) => (p.id === updated.id ? prev : p)));
+        if (prev) {
+          setPlans((list) =>
+            list.map((p) => (p.id === updated.id ? { ...p, title: prev.title, description: prev.description } : p))
+          );
+        }
         toast.error("Failed to update plan");
       }
     },
@@ -104,21 +123,18 @@ export function usePlans() {
   );
 
   const mutateSections = useCallback(
-    async (planId: string, updater: (sections: PlanSection[]) => PlanSection[]) => {
-      setPlans((list) => {
-        const updated = list.map((p) => {
-          if (p.id !== planId) return p;
-          const newSections = updater(p.sections);
-          const now = new Date().toISOString();
-          persistSections(planId, newSections).then((ok) => {
-            if (!ok) toast.error("Failed to save changes");
-          });
-          return { ...p, sections: newSections, updatedAt: now };
-        });
-        return updated;
-      });
+    (planId: string, updater: (sections: PlanSection[]) => PlanSection[]) => {
+      const current = latestSections.current.get(planId) ?? plans.find((p) => p.id === planId)?.sections;
+      if (!current) return;
+      const sections = updater(current);
+      latestSections.current.set(planId, sections);
+
+      // The state update stays pure; the save happens here, outside it.
+      const now = new Date().toISOString();
+      setPlans((list) => list.map((p) => (p.id === planId ? { ...p, sections, updatedAt: now } : p)));
+      sectionSaves.enqueue(planId, sections);
     },
-    []
+    [plans, sectionSaves]
   );
 
   const addSection = useCallback(

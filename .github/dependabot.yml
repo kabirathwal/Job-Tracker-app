@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # Keeps the SHA-pinned actions in the CI workflow up to date.
+  # npm security updates are turned on in the repo settings.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

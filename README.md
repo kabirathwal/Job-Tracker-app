@@ -43,7 +43,7 @@ CI/CD:
 * Automated linting and production build validation on push/pull request
 * Dependabot security updates automatically open pull requests for vulnerable dependencies
 * Continuous Deployment (CD) handled through Vercel GitHub integration
-* No automated tests yet; CI checks dependencies, lint and a production build on every push and pull request
+* Automated tests (Vitest) run in CI on every push and pull request; see [Tests](#tests)
 
 ---
 
@@ -64,7 +64,9 @@ CI/CD:
 
 * **Row Level Security** on every table: each user can only read and change their own rows ([policies.sql](policies.sql))
 * **Server-side auth checks:** a Next.js proxy verifies the session with Supabase on every request and redirects signed-out users to login
-* **Input validation:** forms are validated with zod; job URLs must be http(s), enforced in the form and by a database check constraint (blocks `javascript:` links)
+* **Data integrity in the database:** a reminder can only link to one of its owner's applications (composite foreign key; foreign key checks bypass RLS), status values and salaries are checked, and deleting an account deletes its rows ([schema.sql](schema.sql))
+* **Input validation:** forms are validated with zod; job URLs must be http(s), enforced in the form and by a database check constraint (blocks `javascript:` links); salaries must be whole numbers with max at least min
+* **Content-Security-Policy:** a per-request nonce on every script (set in the proxy), so injected scripts don't run; the browser can only connect to the app and its Supabase project, and the app can't be framed
 * **Security headers:** X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy on every response
 * **Dependency scanning:** `npm audit` runs in CI and fails the build on high or critical vulnerabilities; Dependabot security updates open PRs for vulnerable dependencies
 * **Secret protection:** no secrets in the repo (`.env.local` is git-ignored); GitHub secret scanning with push protection is enabled
@@ -87,7 +89,7 @@ cd Job-Tracker-app
 2. Install dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 3. Create a `.env.local` file
@@ -107,7 +109,9 @@ Use the project URL only (no `/rest/v1/` on the end) and the anon/public key, ne
 
 4. Set up the database
 
-In the Supabase SQL Editor, run [`schema.sql`](schema.sql) to create the tables, then run [`policies.sql`](policies.sql) to enable Row Level Security and constraints.
+In the Supabase SQL Editor, run [`schema.sql`](schema.sql) to create the tables and constraints, then run [`policies.sql`](policies.sql) to enable Row Level Security.
+
+A database created before Dec 2026 needs [`migrations/001_hardening.sql`](migrations/001_hardening.sql) and then `policies.sql` instead of `schema.sql`.
 
 5. Set up Google sign-in
 
@@ -126,6 +130,20 @@ npm run dev
 ```text
 http://localhost:3000
 ```
+
+---
+
+## Tests
+
+```bash
+npm test
+```
+
+* **Row Level Security** ([tests/rls.test.ts](tests/rls.test.ts)): runs `schema.sql`, `policies.sql` and the migration in [PGlite](https://pglite.dev) (PostgreSQL in WebAssembly) with a small stand-in for Supabase's auth schema and roles, then checks as two signed-in users and a signed-out one that nobody can read, change, delete or create another user's rows in any table. Also covers the reminder-to-application link, account deletion and the check constraints. No Supabase project or network is needed.
+* **Form validation** ([tests/validation.test.ts](tests/validation.test.ts)): the application form's zod schema, including unsafe job URLs (`javascript:`, `data:`) and salary rules.
+* **Reminder notifications** ([tests/notifications.test.ts](tests/notifications.test.ts)): which reminders notify, including snoozed ones.
+
+The tests don't cover the Next.js pages or Google sign-in; those are checked by hand.
 
 ---
 

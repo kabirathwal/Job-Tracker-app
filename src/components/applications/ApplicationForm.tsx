@@ -2,8 +2,8 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { JobApplication, ApplicationStatus } from "@/lib/types";
+import { JobApplication } from "@/lib/types";
+import { applicationSchema, ApplicationFormData, ApplicationInput, toApplicationInput } from "@/lib/validation";
 import { STATUS_ORDER } from "@/lib/constants";
 import { todayISO } from "@/lib/utils";
 import { Modal } from "@/components/ui/Modal";
@@ -11,26 +11,10 @@ import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
 
-const schema = z.object({
-  company: z.string().min(1, "Company is required"),
-  role: z.string().min(1, "Role is required"),
-  dateApplied: z.string().min(1, "Date is required"),
-  status: z.enum(["Applied/Waiting", "Phone Screen", "Interview", "Offer", "Rejected", "Ghosted"]),
-  salaryMin: z.string().optional(),
-  salaryMax: z.string().optional(),
-  jobUrl: z.string().url("Must be a valid URL")
-    .refine((u) => /^https?:\/\//i.test(u), "URL must start with http:// or https://")
-    .or(z.literal("")).optional(),
-  contactName: z.string().optional(),
-  contactEmail: z.string().email("Must be a valid email").or(z.literal("")).optional(),
-});
-
-type FormData = z.infer<typeof schema>;
-
 interface ApplicationFormProps {
   open: boolean;
   onClose: () => void;
-  onSubmit: (data: Omit<JobApplication, "id" | "createdAt" | "updatedAt" | "notes">) => void;
+  onSubmit: (data: ApplicationInput) => void;
   initialData?: JobApplication;
 }
 
@@ -40,8 +24,8 @@ export function ApplicationForm({ open, onClose, onSubmit, initialData }: Applic
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<FormData>({
-    resolver: zodResolver(schema),
+  } = useForm<ApplicationFormData>({
+    resolver: zodResolver(applicationSchema),
     defaultValues: initialData
       ? {
           company: initialData.company,
@@ -70,18 +54,8 @@ export function ApplicationForm({ open, onClose, onSubmit, initialData }: Applic
     onClose();
   };
 
-  const submit = (data: FormData) => {
-    onSubmit({
-      company: data.company,
-      role: data.role,
-      dateApplied: data.dateApplied,
-      status: data.status as ApplicationStatus,
-      salaryMin: data.salaryMin ? Number(data.salaryMin) : undefined,
-      salaryMax: data.salaryMax ? Number(data.salaryMax) : undefined,
-      jobUrl: data.jobUrl || undefined,
-      contactName: data.contactName || undefined,
-      contactEmail: data.contactEmail || undefined,
-    });
+  const submit = (data: ApplicationFormData) => {
+    onSubmit(toApplicationInput(data));
     handleClose();
   };
 
@@ -130,6 +104,9 @@ export function ApplicationForm({ open, onClose, onSubmit, initialData }: Applic
             id="salaryMin"
             type="number"
             placeholder="e.g. 80000"
+            min={0}
+            step={1}
+            error={errors.salaryMin?.message}
             {...register("salaryMin")}
           />
           <Input
@@ -137,6 +114,9 @@ export function ApplicationForm({ open, onClose, onSubmit, initialData }: Applic
             id="salaryMax"
             type="number"
             placeholder="e.g. 120000"
+            min={0}
+            step={1}
+            error={errors.salaryMax?.message}
             {...register("salaryMax")}
           />
         </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
@@ -10,11 +11,16 @@ export const metadata: Metadata = {
   description: "Track your job search, applications, and career plans",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Set by the proxy for the Content-Security-Policy. Reading headers also renders every
+  // page per request, which a per-request nonce needs.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `try{if(localStorage.getItem('jst_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`,
           }}

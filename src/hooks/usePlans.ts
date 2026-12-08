@@ -5,15 +5,15 @@ import toast from "react-hot-toast";
 import { supabase } from "@/lib/supabase/client";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Plan, PlanSection, ChecklistItem } from "@/lib/types";
+import { PlanRow } from "@/lib/db-rows";
 import { generateId } from "@/lib/utils";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function mapRow(row: any): Plan {
+function mapRow(row: PlanRow): Plan {
   return {
     id: row.id,
     title: row.title,
     description: row.description ?? undefined,
-    sections: row.sections ?? [],
+    sections: (row.sections as PlanSection[] | null) ?? [],
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };

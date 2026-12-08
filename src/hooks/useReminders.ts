@@ -6,10 +6,10 @@ import { addDays, format } from "date-fns";
 import { supabase } from "@/lib/supabase/client";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Reminder, ReminderStatus } from "@/lib/types";
+import { ReminderRow } from "@/lib/db-rows";
 import { isSameDay, isOverdue } from "@/lib/utils";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function mapRow(row: any): Reminder {
+function mapRow(row: ReminderRow): Reminder {
   return {
     id: row.id,
     applicationId: row.application_id ?? undefined,
@@ -21,10 +21,27 @@ function mapRow(row: any): Reminder {
   };
 }
 
+// Several components use this hook at once (the Reminders page, the banner and the
+// notification checker in the app shell, the dashboard), each with its own copy of the
+// list. After a successful change, this event tells every copy to reload, so a reminder
+// added or snoozed on one page notifies and shows in the banner without a page refresh.
+const REMINDERS_CHANGED = "job-tracker:reminders-changed";
+
+function announceChange() {
+  window.dispatchEvent(new Event(REMINDERS_CHANGED));
+}
+
 export function useReminders() {
   const { user, loading } = useAuth();
   const userId = user?.id ?? null;
   const [reminders, setReminders] = useState<Reminder[]>([]);
+  const [version, setVersion] = useState(0);
+
+  useEffect(() => {
+    const reload = () => setVersion((v) => v + 1);
+    window.addEventListener(REMINDERS_CHANGED, reload);
+    return () => window.removeEventListener(REMINDERS_CHANGED, reload);
+  }, []);
 
   useEffect(() => {
     if (loading) return;
@@ -37,7 +54,7 @@ export function useReminders() {
         if (error) { console.error(error); toast.error("Failed to load reminders"); return; }
         setReminders((data ?? []).map(mapRow));
       });
-  }, [loading, userId]);
+  }, [loading, userId, version]);
 
   const addReminder = useCallback(
     async (data: Omit<Reminder, "id" | "createdAt" | "status">) => {
@@ -58,7 +75,9 @@ export function useReminders() {
       if (error) {
         setReminders((prev) => prev.filter((r) => r.id !== id));
         toast.error("Failed to save reminder");
+        return;
       }
+      announceChange();
     },
     [user]
   );
@@ -82,7 +101,9 @@ export function useReminders() {
       if (error) {
         if (prev) setReminders((list) => list.map((r) => (r.id === updated.id ? prev : r)));
         toast.error("Failed to update reminder");
+        return;
       }
+      announceChange();
     },
     [user, reminders]
   );
@@ -97,7 +118,9 @@ export function useReminders() {
       if (error) {
         if (prev) setReminders((list) => [prev, ...list]);
         toast.error("Failed to delete reminder");
+        return;
       }
+      announceChange();
     },
     [user, reminders]
   );
@@ -112,7 +135,8 @@ export function useReminders() {
         .from("reminders")
         .update({ status: "dismissed" })
         .eq("id", id);
-      if (error) toast.error("Failed to dismiss reminder");
+      if (error) { toast.error("Failed to dismiss reminder"); return; }
+      announceChange();
     },
     [user]
   );
@@ -130,7 +154,8 @@ export function useReminders() {
         .from("reminders")
         .update({ status: "snoozed", snooze_until: snoozeUntil, due_date: snoozeUntil })
         .eq("id", id);
-      if (error) toast.error("Failed to snooze reminder");
+      if (error) { toast.error("Failed to snooze reminder"); return; }
+      announceChange();
     },
     [user]
   );

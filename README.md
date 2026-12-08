@@ -42,6 +42,7 @@ CI/CD:
 * Dependency audit (`npm audit --audit-level=high`) on every push and pull request; the build fails on any high or critical vulnerability
 * Automated linting and production build validation on push/pull request
 * Dependabot security updates automatically open pull requests for vulnerable dependencies
+* GitHub Actions are pinned to commit SHAs, with weekly Dependabot updates
 * Continuous Deployment (CD) handled through Vercel GitHub integration
 * Automated tests (Vitest) run in CI on every push and pull request; see [Tests](#tests)
 
